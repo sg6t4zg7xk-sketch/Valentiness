@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loading...</title>
+  <script src="config.js"></script>
+  <style>
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(135deg,#6a0dad,#b19cd9);
+      color:#fff;text-align:center;padding:1rem;
+    }
+    .card{max-width:720px}
+    h1{margin:0 0 .5rem;font-size:2rem}
+    p{margin:.25rem 0}
+    .small{opacity:.9;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">...</h1>
+    <p id="subtitle" class="small"></p>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Use values from config.js if present
+    const cfg = window.VALENTINE_CONFIG || {};
+    // page title
+    document.title = cfg.pageTitle || 'Valentine';
+    // headline
+    document.getElementById('title').textContent =
+      cfg.valentineName ? `Happy Valentine's, ${cfg.valentineName}!` : 'Happy Valentine!';
+    // subtitle = big question (third question text)
+    document.getElementById('subtitle').textContent = cfg.questions?.third?.text || '';
+    // short celebration message
+    document.getElementById('message').textContent = cfg.celebration?.message || '';
+  </script>
+</body>
+</html>
